@@ -1,85 +1,77 @@
 import java.util.Scanner;
 
-public class BasicInventory {
+public class BillingSystem {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
 
-        // Inventory counts
-        int apples = 0;
-        int bananas = 0;
-        int oranges = 0;
+        // Inventory data
+        String[] items = {"Pen", "Book", "Pencil", "Eraser", "Marker"};
+        int[] prices = {10, 50, 5, 3, 20};
+        int[] stock = {50, 20, 100, 30, 25};
 
-        int choice = 0;
+        // Bills for 5 customers
+        String[] bills = new String[5];
+        for (int i = 0; i < 5; i++) {
+            bills[i] = "";
+        }
 
-        while (choice != 4) {
-            System.out.println("\n=== Simple Inventory Menu ===");
-            System.out.println("1. Add Items");
-            System.out.println("2. Remove Items");
-            System.out.println("3. View Inventory");
+        while (true) {
+            System.out.println("\n1. View Inventory");
+            System.out.println("2. Make Purchase");
+            System.out.println("3. View Bill");
             System.out.println("4. Exit");
-            System.out.print("Enter your choice: ");
-            choice = sc.nextInt();
+            System.out.print("Enter choice: ");
+            int choice = sc.nextInt();
 
             if (choice == 1) {
-                System.out.println("Add to which item? (1: Apples, 2: Bananas, 3: Oranges)");
-                int item = sc.nextInt();
+                // Show inventory
+                for (int i = 0; i < items.length; i++) {
+                    System.out.println((i+1) + ". " + items[i] + " - Rs." + prices[i] + " - Stock: " + stock[i]);
+                }
+            }
+            else if (choice == 2) {
+                // Purchase
+                System.out.print("Enter customer number (1-5): ");
+                int cust = sc.nextInt() - 1;
+                System.out.print("Enter item number (1-" + items.length + "): ");
+                int item = sc.nextInt() - 1;
                 System.out.print("Enter quantity: ");
                 int qty = sc.nextInt();
 
-                if (item == 1) {
-                    apples += qty;
-                    System.out.println(qty + " Apples added.");
-                } else if (item == 2) {
-                    bananas += qty;
-                    System.out.println(qty + " Bananas added.");
-                } else if (item == 3) {
-                    oranges += qty;
-                    System.out.println(qty + " Oranges added.");
-                } else {
-                    System.out.println("Invalid item.");
-                }
-
-            } else if (choice == 2) {
-                System.out.println("Remove from which item? (1: Apples, 2: Bananas, 3: Oranges)");
-                int item = sc.nextInt();
-                System.out.print("Enter quantity: ");
-                int qty = sc.nextInt();
-
-                if (item == 1) {
-                    if (apples >= qty) {
-                        apples -= qty;
-                        System.out.println(qty + " Apples removed.");
+                if (cust >= 0 && cust < 5 && item >= 0 && item < items.length) {
+                    if (qty > 0 && qty <= stock[item]) {
+                        stock[item] -= qty;
+                        int total = qty * prices[item];
+                        bills[cust] += items[item] + " x" + qty + " = Rs." + total + "\n";
+                        System.out.println("Purchase successful!");
                     } else {
-                        System.out.println("Not enough Apples in stock.");
-                    }
-                } else if (item == 2) {
-                    if (bananas >= qty) {
-                        bananas -= qty;
-                        System.out.println(qty + " Bananas removed.");
-                    } else {
-                        System.out.println("Not enough Bananas in stock.");
-                    }
-                } else if (item == 3) {
-                    if (oranges >= qty) {
-                        oranges -= qty;
-                        System.out.println(qty + " Oranges removed.");
-                    } else {
-                        System.out.println("Not enough Oranges in stock.");
+                        System.out.println("Not enough stock!");
                     }
                 } else {
-                    System.out.println("Invalid item.");
+                    System.out.println("Invalid customer or item number!");
                 }
-
-            } else if (choice == 3) {
-                System.out.println("\n--- Current Inventory ---");
-                System.out.println("Apples: " + apples);
-                System.out.println("Bananas: " + bananas);
-                System.out.println("Oranges: " + oranges);
-
-            } else if (choice == 4) {
-                System.out.println("Exiting... Goodbye!");
-            } else {
-                System.out.println("Invalid choice, try again.");
+            }
+            else if (choice == 3) {
+                // View bill
+                System.out.print("Enter customer number (1-5): ");
+                int cust = sc.nextInt() - 1;
+                if (cust >= 0 && cust < 5) {
+                    if (bills[cust].isEmpty()) {
+                        System.out.println("No purchases yet.");
+                    } else {
+                        System.out.println("--- Bill for Customer " + (cust+1) + " ---");
+                        System.out.println(bills[cust]);
+                    }
+                } else {
+                    System.out.println("Invalid customer number!");
+                }
+            }
+            else if (choice == 4) {
+                System.out.println("Exiting...");
+                break;
+            }
+            else {
+                System.out.println("Invalid choice!");
             }
         }
 
